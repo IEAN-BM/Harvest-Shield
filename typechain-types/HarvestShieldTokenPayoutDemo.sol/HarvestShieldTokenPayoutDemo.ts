@@ -34,8 +34,10 @@ export interface HarvestShieldTokenPayoutDemoInterface extends Interface {
       | "oracle"
       | "payoutToken"
       | "policies"
+      | "policyIdForSeasonRef"
       | "setOracle"
       | "settleSeason"
+      | "usedSeasonRefs"
   ): FunctionFragment;
 
   getEvent(
@@ -83,12 +85,20 @@ export interface HarvestShieldTokenPayoutDemoInterface extends Interface {
     values: [BigNumberish]
   ): string;
   encodeFunctionData(
+    functionFragment: "policyIdForSeasonRef",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
     functionFragment: "setOracle",
     values: [AddressLike]
   ): string;
   encodeFunctionData(
     functionFragment: "settleSeason",
     values: [BigNumberish, BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "usedSeasonRefs",
+    values: [BytesLike]
   ): string;
 
   decodeFunctionResult(functionFragment: "admin", data: BytesLike): Result;
@@ -114,9 +124,17 @@ export interface HarvestShieldTokenPayoutDemoInterface extends Interface {
     data: BytesLike
   ): Result;
   decodeFunctionResult(functionFragment: "policies", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "policyIdForSeasonRef",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "setOracle", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "settleSeason",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "usedSeasonRefs",
     data: BytesLike
   ): Result;
 }
@@ -322,6 +340,12 @@ export interface HarvestShieldTokenPayoutDemo extends BaseContract {
     "view"
   >;
 
+  policyIdForSeasonRef: TypedContractMethod<
+    [arg0: BytesLike],
+    [bigint],
+    "view"
+  >;
+
   setOracle: TypedContractMethod<
     [newOracle: AddressLike],
     [void],
@@ -337,6 +361,8 @@ export interface HarvestShieldTokenPayoutDemo extends BaseContract {
     [void],
     "nonpayable"
   >;
+
+  usedSeasonRefs: TypedContractMethod<[arg0: BytesLike], [boolean], "view">;
 
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment
@@ -426,6 +452,9 @@ export interface HarvestShieldTokenPayoutDemo extends BaseContract {
     "view"
   >;
   getFunction(
+    nameOrSignature: "policyIdForSeasonRef"
+  ): TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+  getFunction(
     nameOrSignature: "setOracle"
   ): TypedContractMethod<[newOracle: AddressLike], [void], "nonpayable">;
   getFunction(
@@ -439,6 +468,9 @@ export interface HarvestShieldTokenPayoutDemo extends BaseContract {
     [void],
     "nonpayable"
   >;
+  getFunction(
+    nameOrSignature: "usedSeasonRefs"
+  ): TypedContractMethod<[arg0: BytesLike], [boolean], "view">;
 
   getEvent(
     key: "OracleChanged"

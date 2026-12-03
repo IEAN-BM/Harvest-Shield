@@ -14,12 +14,13 @@ describe("HarvestShieldSeasonalSettlementMVP", function () {
     const now = (await ethers.provider.getBlock("latest"))!.timestamp;
     const start = now - 200;
     const end = now - 100;
+    const policyId = await contract.nextPolicyId();
     const tx = await contract.createPolicy(
       ethers.keccak256(ethers.toUtf8Bytes("KOLAR_TOMATO_TEST")),
       start, end, 1300, 10, 1500, 1500, cap
     );
     await tx.wait();
-    return 1n;
+    return policyId;
   }
 
   it("records a combined cumulative settlement, capped at the policy maximum", async function () {

@@ -74,6 +74,8 @@ contract HarvestShieldTokenPayoutDemo {
     address public oracle;
     IHarvestShieldDemoToken public immutable payoutToken;
     uint256 public nextPolicyId = 1;
+    mapping(bytes32 => bool) public usedSeasonRefs;
+    mapping(bytes32 => uint256) public policyIdForSeasonRef;
 
     struct Policy {
         bytes32 seasonRef;
@@ -141,10 +143,13 @@ contract HarvestShieldTokenPayoutDemo {
     ) external onlyAdmin returns (uint256 policyId) {
         require(seasonRef != bytes32(0), "empty season ref");
         require(farmerWallet != address(0), "zero farmer wallet");
-        require(seasonStart > block.timestamp && seasonEnd > seasonStart, "invalid dates");
+        require(seasonEnd > seasonStart, "invalid dates");
         require(coveredQuantity > 0 && maxPayout > 0, "invalid quantity or cap");
+        require(!usedSeasonRefs[seasonRef], "season already insured");
 
+        usedSeasonRefs[seasonRef] = true;
         policyId = nextPolicyId++;
+        policyIdForSeasonRef[seasonRef] = policyId;
         policies[policyId] = Policy({
             seasonRef: seasonRef,
             farmerWallet: farmerWallet,
